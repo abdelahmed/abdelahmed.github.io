@@ -173,14 +173,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <h3>SAANS: adaptive noise scheduling for equivariant diffusion</h3>
       <div class="tags">PyTorch, QM9 · 2026</div>
       <p>A scheduler that tracks how hard each diffusion timestep is and shifts training toward hard steps, with importance weighting to keep the objective unbiased.</p>
-      <div class="links"><a href="pdf/saans_report.pdf">Report (PDF)</a><a href="https://github.com/abdelahmed/EECE571F">Code (GitHub)</a></div>
+      <div class="links"><a href="pdf/saans_report.pdf">Report (PDF)</a><a href="https://github.com/abdelahmed/saans">Code (GitHub)</a></div>
     </article>
     <article class="card">
-      <img class="thumb" src="img/proj_pixelcnn.png" alt="Architecture of FiLMAttn-PixelCNN++: class embedding feeds FiLM conditioning into gated residual blocks, followed by masked self-attention and a logistic-mixture output layer.">
-      <h3>FiLMAttn-PixelCNN++</h3>
-      <div class="tags">Team of 3 · PyTorch, CIFAR-10 · 2025</div>
-      <p>FiLM conditioning and masked self-attention for PixelCNN++: FID fell from 65.5 to <span class="fig">23.6</span>, and generative classification accuracy rose from 60% to <span class="fig">70%</span>.</p>
-      <div class="links"><a href="pdf/filmattn_pixelcnnpp_report.pdf">Report (PDF)</a></div>
+      <svg class="thumb" viewBox="0 0 480 270" role="img" aria-label="Diagram: the input image passes through a PixelCNN++ downsampling stream to an 8 by 8 bottleneck, where a class embedding is added and masked self-attention is applied, then through an upsampling stream to a logistic mixture over each pixel; the label with the lowest negative log-likelihood is the prediction." font-family="Inter, system-ui, sans-serif">
+        <defs><marker id="pc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#596168"/></marker></defs>
+        <g font-size="13" text-anchor="middle" fill="#15191c">
+          <rect x="20" y="16" width="150" height="38" rx="8" fill="#f2f7f7" stroke="#0b5d63"/><text x="95" y="40">Input image, 32×32</text>
+          <rect x="20" y="92" width="150" height="38" rx="8" fill="#f2f7f7" stroke="#0b5d63"/><text x="95" y="116">Down: gated ResNets</text>
+          <rect x="310" y="92" width="150" height="38" rx="8" fill="#f2f7f7" stroke="#0b5d63"/><text x="385" y="116">Up: gated ResNets</text>
+          <rect x="310" y="16" width="150" height="38" rx="8" fill="#f2f7f7" stroke="#0b5d63"/><text x="385" y="40">Logistic mixture / pixel</text>
+          <rect x="136" y="176" width="208" height="62" rx="10" fill="#fdeee9" stroke="#e8684a"/>
+          <text x="240" y="200">8×8 bottleneck</text><text x="240" y="221" font-size="12" fill="#596168">+ class embedding, self-attention</text>
+          <rect x="20" y="190" width="100" height="34" rx="8" fill="#fff" stroke="#e8684a"/><text x="70" y="212">Class label</text>
+        </g>
+        <g stroke="#596168" fill="none" marker-end="url(#pc-a)">
+          <path d="M95 54V90"/><path d="M95 130V158H210V174"/><path d="M270 176V158H385V132"/><path d="M385 92V56"/><path d="M120 207H134"/>
+        </g>
+        <path d="M170 111H308" stroke="#596168" stroke-dasharray="4 4" fill="none" marker-end="url(#pc-a)"/>
+        <text x="240" y="104" font-size="12" text-anchor="middle" fill="#596168">skip connections</text>
+        <text x="376" y="78" font-size="12" text-anchor="end" fill="#0b5d63">label = lowest NLL</text>
+      </svg>
+      <h3>Class-conditional PixelCNN++</h3>
+      <div class="tags">Team of 3 · PyTorch · 2025</div>
+      <p>PixelCNN++ with a learned class embedding and masked self-attention at the bottleneck, used as a generative classifier: it picks the label under which an image is most likely. It reached <span class="fig">72.8%</span> accuracy on a balanced four-class validation set, where chance is 25%.</p>
+      <div class="links"><a href="https://github.com/abdelahmed/conditional-pixelcnnpp">Code (GitHub)</a></div>
     </article>
     <article class="card">
       <img class="thumb" src="img/proj_veriml.png" alt="Architecture: a user's wallet and React frontend send evaluation requests to a backend evaluator and transactions to smart contracts, which hold the certification NFT state.">
