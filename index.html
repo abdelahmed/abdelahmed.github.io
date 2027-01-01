@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdelrahman Ahmed</title>
+<meta name="description" content="Abdelrahman Ahmed: M.A.Sc. student in Electrical and Computer Engineering at the University of British Columbia. Machine learning, probabilistic modelling, and the computer systems that run them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#15191c;--soft:#596168;--rule:#e1e5e7;--panel:#f2f7f7;--link:#0b5d63;--hot:#e8684a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif;font-weight:400;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+
+/* header */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(32px,5vw,64px)}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05}
+.hero p{color:var(--soft);margin:12px 0 0;font-size:17px}
+.hero .lead{color:var(--ink);font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;margin-top:18px;max-width:34ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btns a{color:var(--link);border:1px solid var(--link);border-radius:999px;padding:9px 18px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.btns a:hover{background:var(--panel);text-decoration:none}
+.btns a:first-child{background:var(--link);color:#fff}
+.btns a:first-child:hover{background:#094c51}
+.art{width:100%;max-width:300px;justify-self:center}
+.art img{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--rule),0 18px 40px rgba(11,93,99,.14)}
+
+/* nav */
+nav{background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:2px 22px;overflow-x:auto;font-size:15px;font-weight:500}
+nav a{color:var(--ink);padding:14px 0;white-space:nowrap;flex:none}
+nav a:hover{color:var(--link);text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+
+main{padding-bottom:40px}
+section{padding-top:48px}
+h2{font-size:28px;line-height:1.15;margin-bottom:20px;display:flex;align-items:baseline;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px}
+.about p{font-size:17px}
+.interests{background:var(--panel);border-radius:10px;padding:20px 22px}
+.interests h3{font-size:19px;margin-bottom:10px}
+.interests ul{margin:0;padding-left:18px}
+.interests li{margin-bottom:6px}
+
+.row{display:grid;grid-template-columns:176px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--rule)}
+.row:first-of-type{border-top:0;padding-top:0}
+.when{color:var(--soft);font-size:15px;padding-top:2px}
+.what b{font-weight:600}
+.sub{color:var(--soft)}
+.org{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px;align-items:start}
+.logo{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:6px}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--panel);border-radius:10px;padding:14px 16px}
+.stat strong{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(26px,3.4vw,34px);line-height:1.1;color:var(--link)}
+.stat span{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:4px}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border-radius:10px;padding:16px 18px 10px;display:flex;flex-direction:column;gap:6px}
+.thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px;margin-bottom:6px}
+.card h3{font-size:19px;line-height:1.25}
+.card .tags{color:var(--soft);font-size:14px}
+.card p{margin:0;font-size:15.5px}
+.card .fig{color:var(--hot);font-weight:600}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:0 20px;font-weight:500;font-size:15px}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+
+.note{color:var(--soft);font-size:15px}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin-bottom:8px}
+
+footer{margin-top:56px;border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;padding-bottom:22px;font-size:14px;color:var(--soft)}
+
+@media(max-width:760px){
+  .hero,.about{grid-template-columns:minmax(0,1fr)}
+  .art{max-width:200px;order:-1;justify-self:start}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .row{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .org{grid-template-columns:44px minmax(0,1fr);gap:0 12px}
+  .logo{width:44px;height:44px;padding:5px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <h1>Abdelrahman Ahmed</h1>
+    <p>M.A.Sc. student, Electrical and Computer Engineering<br>University of British Columbia, Vancouver</p>
+    <p class="lead">Machine learning, probabilistic modelling, and the computer systems that run them.</p>
+    <div class="btns">
+      <a href="https://github.com/abdelahmed">GitHub</a>
+      <a href="https://www.linkedin.com/in/abdelrahman-ahmed-4a5105150/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="art"><img src="img/photo.png" width="480" height="480" alt="Portrait of Abdelrahman Ahmed in a graduation cap and gown"></div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#reports">Reports</a><a href="#teaching">Teaching</a><a href="#awards">Awards</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I am a master's student in Electrical and Computer Engineering at the University of British Columbia, supervised by Prof. André Ivanov. I am interested in machine learning, probabilistic modelling, and the computer systems and hardware that run them.</p>
+      <p>Before graduate school I earned a B.Sc. in Computer Science at UBC, graduating with distinction. From 2025 to 2026 I was a software engineer at Amazon, where I built large-scale financial data systems and an LLM-based engine that diagnoses and fixes failed workflows.</p>
+    </div>
+    <div class="interests">
+      <h3>Research interests</h3>
+      <ul>
+        <li>Machine learning and deep generative models</li>
+        <li>Reinforcement learning</li>
+        <li>Bayesian inference and uncertainty quantification</li>
+        <li>GPU and parallel systems</li>
+        <li>Distributed systems</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="row"><div class="when">2025 – present</div><div class="what org"><img class="logo" src="img/logo_ubc.png" alt=""><div><b>M.A.Sc., Electrical and Computer Engineering</b>, University of British Columbia<div class="sub">Thesis-based · Supervisor: Prof. André Ivanov</div></div></div></div>
+  <div class="row"><div class="when">2021 – 2025</div><div class="what org"><img class="logo" src="img/logo_ubc.png" alt=""><div><b>B.Sc., Computer Science</b>, University of British Columbia<div class="sub">Graduated with distinction</div></div></div></div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="row"><div class="when">2025 – present</div><div class="what org"><img class="logo" src="img/logo_ubc.png" alt=""><div><b>Graduate Researcher</b>, University of British Columbia<div class="sub">Department of Electrical and Computer Engineering</div></div></div></div>
+  <div class="row"><div class="when">May 2025 – Nov 2026</div><div class="what org"><img class="logo" src="img/logo_amazon.png" alt=""><div><b>Software Engineer</b>, Amazon, Selling Partner FinTech
+    <div class="sub">Built an LLM triage engine on Amazon Bedrock for 1,500+ financial workflows, a confidence score that decides when it may fix failures on its own, and a Kinesis and SQS ingestion pipeline for Prime Day traffic.</div>
+    <div class="stats">
+      <div class="stat"><strong>$3M+</strong><span>a month in stuck seller payouts unblocked</span></div>
+      <div class="stat"><strong>97.5%</strong><span>precision of the engine's autonomous fixes</span></div>
+      <div class="stat"><strong>20K+</strong><span>peak transactions per second, zero data loss</span></div>
+    </div></div></div></div>
+  <div class="row"><div class="when">Apr – Aug 2025</div><div class="what org"><img class="logo" src="img/logo_ubc.png" alt=""><div><b>Undergraduate Researcher</b>, UBC SPIN Lab (SURE Award)<div class="sub">Built a reproducible Python pipeline for 12K+ touch, movement, and physiological samples used in affective-haptics studies.</div></div></div></div>
+  <div class="row"><div class="when">Jan – Apr 2024</div><div class="what org"><img class="logo" src="img/logo_mely.png" alt=""><div><b>Software Engineer Intern</b>, Mely.AI<div class="sub">Served TensorFlow document-extraction models through C#/.NET APIs, automating data entry for 30 businesses at 96.8% accuracy.</div></div></div></div>
+</section>
+
+<section id="projects">
+  <h2>Selected projects</h2>
+  <div class="cards">
+    <article class="card">
+      <img class="thumb" src="img/proj_caicl.png" alt="Method diagram: a frozen TabDPT model reads the most recent labelled rows, a conformal interval measures its uncertainty, and a request rule decides which labels to buy from the laboratory.">
+      <h3>Conformal active in-context learning</h3>
+      <div class="tags">Individual project · TabDPT, conformal prediction · 2026</div>
+      <p>A frozen tabular foundation model that adapts to drifting data streams through its context alone, with conformal intervals calibrated on random audits and an uncertainty trigger that decides which delayed labels to buy. On six public datasets it cut error by <span class="fig">3.7%</span> against a fixed labelling schedule; controlled experiments show the gain comes from covering the input space, not from tracking drift.</p>
+      <div class="links"><a href="pdf/caicl_report.pdf">Report (PDF)</a></div>
+    </article>
+    <article class="card">
+      <img class="thumb" src="img/proj_saans.png" alt="Training loop: sample a timestep bin, sample a timestep, compute the denoising loss, update the hardness estimate, update the adaptive schedule.">
+      <h3>SAANS: adaptive noise scheduling for equivariant diffusion</h3>
+      <div class="tags">PyTorch, QM9 · 2026</div>
+      <p>A scheduler that tracks how hard each diffusion timestep is and shifts training toward hard steps, with importance weighting to keep the objective unbiased.</p>
+      <div class="links"><a href="pdf/saans_report.pdf">Report (PDF)</a><a href="https://github.com/abdelahmed/EECE571F">Code (GitHub)</a></div>
+    </article>
+    <article class="card">
+      <img class="thumb" src="img/proj_pixelcnn.png" alt="Architecture of FiLMAttn-PixelCNN++: class embedding feeds FiLM conditioning into gated residual blocks, followed by masked self-attention and a logistic-mixture output layer.">
+      <h3>FiLMAttn-PixelCNN++</h3>
+      <div class="tags">Team of 3 · PyTorch, CIFAR-10 · 2025</div>
+      <p>FiLM conditioning and masked self-attention for PixelCNN++: FID fell from 65.5 to <span class="fig">23.6</span>, and generative classification accuracy rose from 60% to <span class="fig">70%</span>.</p>
+      <div class="links"><a href="pdf/filmattn_pixelcnnpp_report.pdf">Report (PDF)</a></div>
+    </article>
+    <article class="card">
+      <img class="thumb" src="img/proj_veriml.png" alt="Architecture: a user's wallet and React frontend send evaluation requests to a backend evaluator and transactions to smart contracts, which hold the certification NFT state.">
+      <h3>VeriML: verifiable AI model certification</h3>
+      <div class="tags">Solidity, Node.js, React, PyTorch · 2026</div>
+      <p>Turns model evaluations into EIP-712 signed attestations verified on-chain, with tests that reject replayed, expired, and unauthorized attestations.</p>
+      <div class="links"><a href="https://github.com/abdelahmed/veriML/blob/main/docs/VeriML_Final_Project_Report.pdf">Report (PDF)</a><a href="https://github.com/abdelahmed/veriML">Code (GitHub)</a></div>
+    </article>
+    <article class="card">
+      <img class="thumb" src="img/proj_rl.png" alt="Chart of total task wait time for FIFO, DQN, PPO and A2C schedulers across ten datasets; A2C stays near zero.">
+      <h3>Reinforcement learning for task scheduling</h3>
+      <div class="tags">Team of 2 · DQN, A2C, PPO · 2024</div>
+      <p>Task scheduling as a Markov decision process: the A2C scheduler kept total task wait near zero, against about 200K ms for first-in-first-out.</p>
+      <div class="links"><a href="pdf/rl_scheduling_report.pdf">Report (PDF)</a></div>
+    </article>
+    <article class="card">
+      <svg class="thumb" viewBox="0 0 480 270" role="img" aria-label="Diagram: clients send Get and Put requests to three Raft replica groups, each with a leader and two followers, while a shard controller holds the configuration and a shard migrates between groups." font-family="Inter, system-ui, sans-serif">
+        <defs>
+          <marker id="rk-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#596168"/></marker>
+          <marker id="rk-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8684a"/></marker>
+        </defs>
+        <g font-size="14" text-anchor="middle" fill="#15191c">
+          <rect x="24" y="20" width="128" height="40" rx="8" fill="#f2f7f7" stroke="#0b5d63"/>
+          <text x="88" y="45">Clients</text>
+          <rect x="328" y="20" width="128" height="40" rx="8" fill="#f2f7f7" stroke="#0b5d63"/>
+          <text x="392" y="45">Shard controller</text>
+        </g>
+        <path d="M152 40H326" stroke="#596168" stroke-dasharray="4 4" fill="none" marker-end="url(#rk-a)"/>
+        <text x="240" y="33" font-size="12" text-anchor="middle" fill="#596168">fetch config</text>
+        <path d="M88 60V88H392" stroke="#596168" fill="none"/>
+        <path d="M88 88V118M240 88V118M392 88V118" stroke="#596168" fill="none" marker-end="url(#rk-a)"/>
+        <text x="164" y="82" font-size="12" text-anchor="middle" fill="#596168">Get / Put</text>
+        <g id="rk-groups"></g>
+        <path d="M240 222Q316 262 392 222" stroke="#e8684a" stroke-width="2" fill="none" marker-end="url(#rk-b)"/>
+        <text x="316" y="266" font-size="12" text-anchor="middle" fill="#e8684a">shard migration</text>
+      </svg>
+      <h3>Sharded Raft key-value store</h3>
+      <div class="tags">Go · distributed systems</div>
+      <p>A sharded, Raft-replicated store with zero-downtime shard migration that stays linearizable through failures.</p>
+    </article>
+  </div>
+</section>
+
+<section id="reports">
+  <h2>Reports and talks</h2>
+  <p class="note">Technical reports and talks; not peer reviewed.</p>
+  <div class="row"><div class="when">Mar 2026</div><div class="what">Seminar on DeepSeekMath and GRPO, co-presented with Yu Chung (Paul) Lee and Wentai Hu. Graduate seminar in advanced deep learning, UBC.</div></div>
+  <div class="row"><div class="when">Dec 2025</div><div class="what"><i>Self-supervised learning for GPU aging from telemetry.</i> Survey of aging mechanisms, reliability screens, and deep learning for label-free degradation modelling.</div></div>
+  <div class="row"><div class="when">Nov 2025</div><div class="what"><i>AI-guided test pattern generation with graph neural networks and reinforcement learning.</i> Survey report on testing and reliability of integrated circuits.</div></div>
+</section>
+
+<section id="teaching">
+  <h2>Teaching</h2>
+  <div class="row"><div class="when">Jan – Apr 2026</div><div class="what org"><img class="logo" src="img/logo_ubc.png" alt=""><div><b>Teaching Assistant</b>, CPSC 304, Introduction to Relational Databases, UBC<div class="sub">Three lecture sections (about 350 students) and one tutorial</div></div></div></div>
+</section>
+
+<section id="awards">
+  <h2>Awards</h2>
+  <ul class="plain">
+    <li>UBC Science Undergraduate Research Experience (SURE) Award, 2025</li>
+    <li>Nominated by the UBC Faculty of Science for an NSERC Undergraduate Student Research Award</li>
+    <li>BPOC Award, UBC</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Abdelrahman Ahmed · Vancouver, British Columbia</span>
+    <span><a href="https://github.com/abdelahmed">GitHub</a> · <a href="https://www.linkedin.com/in/abdelrahman-ahmed-4a5105150/">LinkedIn</a> · Updated December 2026</span>
+  </div>
+</footer>
+
+<script>
+{
+  const g = document.getElementById('rk-groups');
+  g.innerHTML = [24, 176, 328].map((x, i) => {
+    const peers = [[x + 64, 150, 1], [x + 34, 184, 0], [x + 94, 184, 0]];
+    const lines = `<path d="M${x + 64} 150L${x + 34} 184L${x + 94} 184Z" stroke="#0b5d63" stroke-opacity=".45" fill="none"/>`;
+    const dots = peers.map(([cx, cy, lead]) =>
+      `<circle cx="${cx}" cy="${cy}" r="12" fill="${lead ? '#0b5d63' : '#fff'}" stroke="#0b5d63" stroke-width="1.5"/>` +
+      `<text x="${cx}" y="${cy + 4}" font-size="11" text-anchor="middle" fill="${lead ? '#fff' : '#0b5d63'}">${lead ? 'L' : 'F'}</text>`).join('');
+    return `<rect x="${x}" y="120" width="128" height="102" rx="10" fill="#fff" stroke="#e1e5e7" stroke-width="1.5"/>` +
+      lines + dots + `<text x="${x + 64}" y="213" font-size="12" text-anchor="middle" fill="#596168">Replica group ${i + 1}</text>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
